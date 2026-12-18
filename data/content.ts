@@ -289,39 +289,52 @@ export const projects: Project[] = [
   },
   {
     slug: "titan-metrics",
-    domain: "Full-Stack Platform",
+    domain: "Mobile Platform",
     metrics: [
-      { value: "10+", label: "active client profiles" },
-      { value: "Weekly", label: "automated pipelines" },
+      { value: "3", label: "poses per AI review" },
+      { value: "5", label: "weekly metrics compared" },
+      { value: "35", label: "API tests" },
     ],
     architecture: [
-      { label: "Client check-ins", detail: "Weigh-ins, training, nutrition", nodes: 3 },
-      { label: "Next.js frontend", detail: "Structured logging" },
-      { label: "FastAPI service", detail: "Python backend" },
-      { label: "SQLite", detail: "Persistence layer" },
-      { label: "Progression views", detail: "Weekly rollups for coaches" },
+      { label: "Weekly inputs", detail: "Check-ins, workouts, pose photos", nodes: 3 },
+      { label: "Expo app", detail: "Client and coach views" },
+      { label: "FastAPI service", detail: "JWT auth and role checks" },
+      { label: "Processing", detail: "Weekly analytics, Claude review", nodes: 2 },
+      { label: "Reports and trends", detail: "Progress, flags, feedback" },
     ],
     title: "Titan Metrics",
     oneLiner:
-      "Full-stack coaching and progression analytics platform built for online Men's Physique athletes and coaches.",
+      "Cross-platform coaching app for online Men's Physique athletes and coaches, with an AI physique review built on Claude.",
     date: "Dec 2025",
     status: "Live",
-    tags: ["Web", "Data"],
-    highlight: "10+ active client profiles • Automated weekly pipelines",
+    tags: ["AI/Agents", "Data", "Web"],
+    highlight: "AI physique review • Week-over-week coach reports",
     problem:
-      "Online physique coaching typically relies on fragmented spreadsheets and manual weekly check-ins, making longitudinal body-composition trends, macro adjustments, and training volume hard to track cleanly.",
+      "Online physique coaching typically relies on fragmented spreadsheets and manual weekly check-ins, making longitudinal body-composition trends, macro adherence, and training volume hard to track cleanly.",
     built: [
-      "Built a responsive Next.js frontend backed by a Python FastAPI service and SQLite persistence layer for structured client check-ins and workout/nutrition logging.",
-      "Engineered automated weekly data pipelines that aggregate weigh-ins, training loads, and adherence metrics into standardized progression views for coaches.",
+      "Built an Expo and React Native app in TypeScript with separate client and coach areas, covering weekly check-ins, workout logging, and progression charts.",
+      "Designed a FastAPI backend with SQLAlchemy and Alembic migrations, bcrypt password hashing, JWT auth, and role checks that limit clients to their own records.",
+      "Added an AI physique coach that sends front, side, and back photos to Claude and returns a schema-validated score, strengths, weaknesses, and training adjustments, with a daily limit per user to control cost.",
     ],
     impact: [
-      "Actively manages 10+ online Men's Physique client profiles in production.",
-      "Eliminated manual spreadsheet reconciliation across weekly athlete check-ins.",
+      "Turns each check-in into a week-over-week report on weight, macro adherence, training sessions, fatigue, and sleep, and flags problems such as rising fatigue for the coach.",
+      "Charts bodyweight and estimated one-rep max trends directly from logged data.",
+      "Backed by 35 API tests across auth, configuration, and AI evaluation, plus startup checks that reject development secrets and wildcard CORS in production.",
     ],
-    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "SQLite"],
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "FastAPI",
+      "Claude API",
+      "Python",
+      "SQLAlchemy",
+      "SQLite",
+    ],
     links: {
       demo: "https://titan-metrics.vercel.app/",
       github: "https://github.com/Sivar673/TitanMetrics",
+      note: "The backend has its own repository: Sivar673/TitanMetricsAPI.",
     },
   },
   {
@@ -386,65 +399,6 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "WebSockets", "Snowflake", "Pandas", "LightGBM"],
     links: {
       github: "https://github.com/Sivar673",
-    },
-  },
-  {
-    slug: "ai-disease-predictor",
-    domain: "Machine Learning",
-    architecture: [
-      { label: "Symptom input", detail: "Structured combinations", nodes: 4 },
-      { label: "Classifiers", detail: "Cross-validated, multi-class" },
-      { label: "Calibration", detail: "Probability calibration" },
-      { label: "Ranked conditions", detail: "With contributing symptoms", nodes: 3 },
-    ],
-    title: "AI Disease Predictor",
-    oneLiner:
-      "Multi-class machine learning symptom triage classifier delivering interpretable probability rankings via a fast web interface.",
-    date: "2025",
-    tags: ["Data", "AI/Agents"],
-    highlight: "Multi-class ML pipeline • Interpretable risk scores",
-    problem:
-      "Non-technical users searching raw symptom combinations online encounter noisy, unranked results without clear signal on which symptoms most strongly drive a prediction.",
-    built: [
-      "Trained and cross-validated supervised classification models on structured symptom-disease datasets with class-imbalance handling and probability calibration.",
-      "Wrapped the inference pipeline in a clean Python API and lightweight frontend displaying top candidate conditions alongside contributing symptom weights.",
-    ],
-    impact: [
-      "Delivered sub-second multi-class predictions with transparent probability calibration for educational and exploratory triage.",
-    ],
-    stack: ["Python", "PyTorch", "Scikit-learn", "Pandas", "FastAPI"],
-    links: {
-      github: "https://github.com/Sivar673",
-    },
-  },
-  {
-    slug: "travel-journal-api",
-    domain: "Backend API",
-    architecture: [
-      { label: "Clients", detail: "Web or mobile", nodes: 2 },
-      { label: "JWT auth", detail: "Role-scoped access" },
-      { label: "Schema validation", detail: "Request and response" },
-      { label: "CRUD endpoints", detail: "Cursor-based pagination" },
-      { label: "PostgreSQL", detail: "Normalized schema" },
-    ],
-    title: "Travel Journal API",
-    oneLiner:
-      "RESTful backend service for geolocated trip logs, itineraries, and media metadata with JWT auth and PostgreSQL.",
-    date: "2025",
-    tags: ["Web"],
-    highlight: "RESTful API • Auth, pagination & schema validation",
-    problem:
-      "Building reliable personal travel apps requires a clean, well-documented backend handling multi-stop itineraries, location indexing, and secure user ownership without tightly coupling to a single frontend.",
-    built: [
-      "Engineered a modular REST API with strict request/response schema validation, JWT authentication, role-scoped CRUD endpoints, and cursor-based pagination.",
-      "Modeled normalized PostgreSQL schemas for trips, journal entries, tags, and geographic coordinates with automated integration tests.",
-    ],
-    impact: [
-      "Provided a clean, containerized backend blueprint ready to power web or mobile travel clients.",
-    ],
-    stack: ["TypeScript", "Node.js", "PostgreSQL", "Docker", "REST API"],
-    links: {
-      github: "https://github.com/Sivar673/Travel-journal-api",
     },
   },
 ];
