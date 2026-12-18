@@ -351,7 +351,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "FastMCP", "SQLite", "Pandas", "Pydantic"],
     links: {
-      github: "https://github.com/Sivar673",
+      github: "https://github.com/Sivar673/IronInsight",
     },
   },
   {
