@@ -1,25 +1,48 @@
 import type { Config } from "tailwindcss";
 
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./data/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
+      // Values live in app/globals.css so both themes share one set of class names.
       colors: {
-        // Carolina Blue tuned for WCAG AA contrast on dark (#4B9CD3) and light (#1D6FA5) surfaces
-        accent: {
-          DEFAULT: "#4B9CD3",
-          light: "#7BB8E2",
-          dark: "#1D6FA5",
-        },
+        canvas: token("canvas"),
+        panel: token("panel"),
+        well: token("well"),
+        fg: token("fg"),
+        muted: token("muted"),
+        subtle: token("subtle"),
+        accent: token("accent"),
+        "on-accent": token("on-accent"),
+        line: "var(--line)",
+        "line-strong": "var(--line-strong)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+      },
+      maxWidth: {
+        frame: "76rem",
+      },
+      transitionTimingFunction: {
+        crisp: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+      keyframes: {
+        rise: {
+          from: { opacity: "0", transform: "translateY(14px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+      },
+      animation: {
+        rise: "rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

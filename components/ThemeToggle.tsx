@@ -29,7 +29,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+      className="inline-flex h-10 w-10 items-center justify-center rounded border border-line text-muted transition-colors hover:border-line-strong hover:text-fg md:h-9 md:w-9"
     >
       {mounted ? (
         isDark ? (

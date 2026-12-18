@@ -1,44 +1,57 @@
+import {
+  Boxes,
+  BrainCircuit,
+  Code2,
+  Cpu,
+  Layers,
+  Server,
+  type LucideIcon,
+} from "lucide-react";
 import { skillCategories } from "@/data/content";
+import { Reveal } from "./ui/Reveal";
+import { Section } from "./ui/Section";
+
+const ICONS: Record<string, LucideIcon> = {
+  Languages: Code2,
+  "AI, Agents & Computer Vision": BrainCircuit,
+  "Robotics, Edge & GPU": Cpu,
+  "Full-Stack & Data": Layers,
+  "Infrastructure & DevOps": Server,
+};
 
 export function Skills() {
   return (
-    <section
-      id="skills"
-      aria-labelledby="skills-heading"
-      className="border-t border-zinc-200 py-24 dark:border-zinc-800/80"
-    >
-      <p className="font-mono text-xs uppercase tracking-wider text-accent-dark dark:text-accent">
-        03 / Skills
-      </p>
-      <h2
-        id="skills-heading"
-        className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50"
-      >
-        Technical stack
-      </h2>
-
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {skillCategories.map((group) => (
-          <div
-            key={group.category}
-            className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/35"
-          >
-            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              {group.category}
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.items.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+    <Section id="skills" index="03" label="Stack" title="Technical stack">
+      <Reveal className="mt-12 border-b border-line">
+        {skillCategories.map((group) => {
+          const Icon = ICONS[group.category] ?? Boxes;
+          return (
+            <div
+              key={group.category}
+              className="group grid gap-x-14 gap-y-6 border-t border-line py-8 lg:grid-cols-12"
+            >
+              <div className="flex items-start gap-4 lg:col-span-4">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-line bg-panel text-muted transition-colors duration-300 group-hover:border-accent/60 group-hover:text-accent">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h3 className="pt-1 text-lg leading-snug tracking-tight">
+                  {group.category}
+                </h3>
+              </div>
+              <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-sm sm:grid-cols-3 lg:col-span-8 lg:grid-cols-4">
+                {group.items.map((skill) => (
+                  <li
+                    key={skill}
+                    className="flex min-h-12 items-center rounded-sm bg-panel px-3.5 py-2.5 text-sm leading-snug text-muted shadow-[0_0_0_1px_var(--line)] transition-colors hover:bg-well hover:text-fg"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </Reveal>
+    </Section>
   );
 }

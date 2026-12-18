@@ -14,8 +14,28 @@ export interface ProjectLink {
   note?: string;
 }
 
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+/** One layer of a system diagram, drawn as `nodes` squares (default 1). */
+export interface ArchitectureStage {
+  label: string;
+  detail: string;
+  nodes?: number;
+}
+
 export interface Project {
   slug: string;
+  /** Short module code. Falls back to SYS-01, SYS-02… by position. */
+  codeId?: string;
+  /** Short category used in module headers. Falls back to the first tag. */
+  domain?: string;
+  /** Headline numbers. Cards fall back to `highlight` when omitted. */
+  metrics?: ProjectMetric[];
+  /** Ordered system layers. The diagram is hidden when omitted. */
+  architecture?: ArchitectureStage[];
   title: string;
   oneLiner: string;
   date: string;
@@ -57,6 +77,7 @@ export const siteConfig = {
   linkedinUrl: "https://linkedin.com/in/rithishsivakumar",
   resumePath: "/resume.pdf",
   location: "Chapel Hill, NC",
+  availability: "Open to SWE, Applied AI & AI Security roles",
   education: {
     school: "University of North Carolina at Chapel Hill",
     degree: "B.S. in Computer Science & Statistics",
@@ -71,8 +92,8 @@ export const siteConfig = {
 } as const;
 
 export const navLinks = [
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -145,6 +166,19 @@ export const experience: ExperienceItem[] = [
 export const projects: Project[] = [
   {
     slug: "sas-red-teaming-agent",
+    domain: "AI Security",
+    metrics: [
+      { value: "15", label: "vulnerabilities caught" },
+      { value: "<3 min", label: "per CI scan" },
+      { value: "10", label: "attack strategies" },
+    ],
+    architecture: [
+      { label: "YAML config", detail: "One declarative file per agent" },
+      { label: "Red-team engine", detail: "Python, LiteLLM, Docker" },
+      { label: "Attack strategies", detail: "Multi-turn and agent-to-agent", nodes: 10 },
+      { label: "Target agents", detail: "Probed for OWASP LLM risks", nodes: 2 },
+      { label: "Release gate", detail: "0–100 risk score, redacted trace" },
+    ],
     title: "SAS Red-Teaming Agent",
     oneLiner:
       "Multi-subagent LLM red-teaming harness integrated into ML-Ops CI/CD pipelines to block unsafe agent releases.",
@@ -171,6 +205,19 @@ export const projects: Project[] = [
   },
   {
     slug: "jarvis",
+    domain: "Agent Safety",
+    metrics: [
+      { value: "163 µs", label: "audit write, from 21 ms" },
+      { value: "473", label: "automated tests" },
+      { value: "66/69", label: "mutations killed" },
+    ],
+    architecture: [
+      { label: "Tool call", detail: "Requested by the local agent" },
+      { label: "Permission broker", detail: "Checks every call before it runs" },
+      { label: "Policy checks", detail: "Containment, trust, kill switch", nodes: 3 },
+      { label: "Human approval", detail: "Desktop overlay or voice", nodes: 2 },
+      { label: "Audit log", detail: "Hash-chained and tamper-evident" },
+    ],
     title: "Jarvis",
     oneLiner:
       "Permission-brokered personal AI agent with desktop/voice approval gates and a high-throughput hash-chained audit log.",
@@ -197,6 +244,19 @@ export const projects: Project[] = [
   },
   {
     slug: "omniguard",
+    domain: "Computer Vision",
+    metrics: [
+      { value: "4", label: "concurrent RTSP streams" },
+      { value: "~20 FPS", label: "detector throughput" },
+      { value: "+12%", label: "rare-hazard recall" },
+    ],
+    architecture: [
+      { label: "Camera feeds", detail: "Concurrent RTSP streams", nodes: 4 },
+      { label: "YOLOv8 detector", detail: "CUDA-accelerated first pass" },
+      { label: "NVIDIA VILA", detail: "Verifies flagged clips only" },
+      { label: "Nemotron", detail: "Correlates across frames" },
+      { label: "Incident briefing", detail: "Timestamped summary" },
+    ],
     title: "OmniGuard",
     oneLiner:
       "Two-stage warehouse video-safety vision agent combining CUDA-accelerated YOLOv8 with VILA and Nemotron reasoning.",
@@ -230,6 +290,18 @@ export const projects: Project[] = [
   },
   {
     slug: "titan-metrics",
+    domain: "Full-Stack Platform",
+    metrics: [
+      { value: "10+", label: "active client profiles" },
+      { value: "Weekly", label: "automated pipelines" },
+    ],
+    architecture: [
+      { label: "Client check-ins", detail: "Weigh-ins, training, nutrition", nodes: 3 },
+      { label: "Next.js frontend", detail: "Structured logging" },
+      { label: "FastAPI service", detail: "Python backend" },
+      { label: "SQLite", detail: "Persistence layer" },
+      { label: "Progression views", detail: "Weekly rollups for coaches" },
+    ],
     title: "Titan Metrics",
     oneLiner:
       "Full-stack coaching and progression analytics platform built for online Men's Physique athletes and coaches.",
@@ -255,6 +327,13 @@ export const projects: Project[] = [
   },
   {
     slug: "iron-insight-mcp",
+    domain: "Agent Tooling",
+    architecture: [
+      { label: "LLM client", detail: "Natural-language questions" },
+      { label: "FastMCP server", detail: "Typed analytical tools" },
+      { label: "Pandas pipelines", detail: "1RM, volume, overload, fatigue", nodes: 4 },
+      { label: "SQLite", detail: "Workout log database" },
+    ],
     title: "Iron Insight MCP",
     oneLiner:
       "Local Model Context Protocol (MCP) server turning raw SQLite workout logs into natural-language hypertrophy and strength insights.",
@@ -277,6 +356,18 @@ export const projects: Project[] = [
   },
   {
     slug: "rad",
+    domain: "Real-Time Data",
+    metrics: [
+      { value: "15 sec", label: "evaluation, from 30 min" },
+      { value: "10,000+", label: "simulated positions" },
+    ],
+    architecture: [
+      { label: "Snowflake", detail: "Position data" },
+      { label: "Feature ingestion", detail: "Automated" },
+      { label: "Risk models", detail: "LightGBM and XGBoost", nodes: 2 },
+      { label: "FastAPI backend", detail: "WebSocket streaming" },
+      { label: "Dashboard", detail: "Live risk metrics" },
+    ],
     title: "RAD (Real-Time Risk Analysis Dashboard)",
     oneLiner:
       "Streaming portfolio risk engine evaluating 10,000+ simulated financial positions with FastAPI, WebSockets, and Snowflake.",
@@ -300,6 +391,13 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-disease-predictor",
+    domain: "Machine Learning",
+    architecture: [
+      { label: "Symptom input", detail: "Structured combinations", nodes: 4 },
+      { label: "Classifiers", detail: "Cross-validated, multi-class" },
+      { label: "Calibration", detail: "Probability calibration" },
+      { label: "Ranked conditions", detail: "With contributing symptoms", nodes: 3 },
+    ],
     title: "AI Disease Predictor",
     oneLiner:
       "Multi-class machine learning symptom triage classifier delivering interpretable probability rankings via a fast web interface.",
@@ -322,6 +420,14 @@ export const projects: Project[] = [
   },
   {
     slug: "travel-journal-api",
+    domain: "Backend API",
+    architecture: [
+      { label: "Clients", detail: "Web or mobile", nodes: 2 },
+      { label: "JWT auth", detail: "Role-scoped access" },
+      { label: "Schema validation", detail: "Request and response" },
+      { label: "CRUD endpoints", detail: "Cursor-based pagination" },
+      { label: "PostgreSQL", detail: "Normalized schema" },
+    ],
     title: "Travel Journal API",
     oneLiner:
       "RESTful backend service for geolocated trip logs, itineraries, and media metadata with JWT auth and PostgreSQL.",
@@ -343,6 +449,9 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/** Projects shown in the hero system module, in tab order. */
+export const heroSystems = ["sas-red-teaming-agent", "jarvis", "omniguard"];
 
 export const skillCategories: SkillCategory[] = [
   {

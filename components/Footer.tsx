@@ -1,26 +1,26 @@
 import { siteConfig } from "@/data/content";
+import { Frame, FrameTicks } from "./ui/Section";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const link = "py-2 transition-colors hover:text-fg";
 
   return (
-    <footer className="border-t border-zinc-200 py-8 dark:border-zinc-800/80">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-xs text-zinc-500 sm:flex-row sm:px-8 dark:text-zinc-400">
+    <footer className="border-t border-line">
+      <Frame className="flex flex-col justify-between gap-5 py-8 text-sm text-subtle md:flex-row md:items-center">
+        <FrameTicks />
         <p>
           &copy; {year} {siteConfig.name}. Built with Next.js &amp; Tailwind CSS.
         </p>
-        <div className="flex items-center gap-5">
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100"
-          >
+        <div className="flex flex-wrap gap-x-6">
+          <a href={`mailto:${siteConfig.email}`} className={link}>
             Email
           </a>
           <a
             href={siteConfig.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100"
+            className={link}
           >
             GitHub
           </a>
@@ -28,19 +28,15 @@ export function Footer() {
             href={siteConfig.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100"
+            className={link}
           >
             LinkedIn
           </a>
-          <a
-            href={siteConfig.resumePath}
-            download
-            className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100"
-          >
+          <a href={siteConfig.resumePath} download className={link}>
             Resume
           </a>
         </div>
-      </div>
+      </Frame>
     </footer>
   );
 }

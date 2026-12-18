@@ -1,15 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  CheckCircle2,
-  FileDown,
-  Github,
-  Linkedin,
-  Mail,
-  Send,
-} from "lucide-react";
+import { CheckCircle2, FileDown, Github, Linkedin, Send } from "lucide-react";
 import { contactContent, siteConfig } from "@/data/content";
+import { CopyEmail } from "./ui/CopyEmail";
+import { Reveal } from "./ui/Reveal";
+import { Frame, FrameTicks } from "./ui/Section";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -84,72 +80,66 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-zinc-200 py-24 dark:border-zinc-800/80"
+      className="border-t border-line"
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-wider text-accent-dark dark:text-accent">
-            04 / Contact
-          </p>
-          <h2
-            id="contact-heading"
-            className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50"
-          >
-            {contactContent.heading}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
-            {contactContent.description}
-          </p>
+      <Frame className="py-20 sm:py-28 lg:py-32">
+        <FrameTicks />
+        <Reveal className="relative grid overflow-hidden rounded-md border border-line-strong bg-panel lg:grid-cols-2">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(38rem_26rem_at_0%_100%,rgb(var(--accent)/0.16),transparent_70%)]"
+          />
 
-          <ul className="mt-8 space-y-3 text-sm">
-            <li>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="inline-flex items-center gap-3 text-zinc-700 transition-colors hover:text-accent-dark dark:text-zinc-300 dark:hover:text-accent"
-              >
-                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{siteConfig.email}</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={siteConfig.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-zinc-700 transition-colors hover:text-accent-dark dark:text-zinc-300 dark:hover:text-accent"
-              >
-                <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>github.com/{siteConfig.githubUsername}</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={siteConfig.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-zinc-700 transition-colors hover:text-accent-dark dark:text-zinc-300 dark:hover:text-accent"
-              >
-                <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>linkedin.com/in/rithishsivakumar</span>
-              </a>
-            </li>
-            <li className="pt-2">
+          <div className="relative flex flex-col p-6 sm:p-10 lg:p-12">
+            <p className="label text-subtle">
+              <span className="text-accent">04</span> {"//"} Contact
+            </p>
+            <h2
+              id="contact-heading"
+              className="mt-5 text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl"
+            >
+              {contactContent.heading}
+            </h2>
+            <p className="mt-5 max-w-md leading-relaxed text-muted">
+              {contactContent.description}
+            </p>
+
+            <div className="mt-10 max-w-md lg:mt-auto lg:pt-12">
+              <CopyEmail />
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <a
+                  href={siteConfig.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost"
+                >
+                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                  GitHub
+                </a>
+                <a
+                  href={siteConfig.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost"
+                >
+                  <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                  LinkedIn
+                </a>
+              </div>
               <a
                 href={siteConfig.resumePath}
                 download
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:border-accent-dark hover:text-accent-dark dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-accent dark:hover:text-accent"
+                className="btn-ghost mt-3 w-full"
               >
-                <FileDown className="h-4 w-4" aria-hidden="true" />
-                Download Resume (PDF)
+                <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                Download resume (PDF)
               </a>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </div>
 
-        <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/35"
+            className="relative border-t border-line p-6 sm:p-10 lg:border-l lg:border-t-0 lg:p-12"
           >
             {/* Hidden honeypot field for spam bots */}
             <input
@@ -163,10 +153,7 @@ export function Contact() {
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
-                >
+                <label htmlFor="contact-name" className="text-sm text-muted">
                   Name
                 </label>
                 <input
@@ -176,15 +163,11 @@ export function Contact() {
                   required
                   autoComplete="name"
                   placeholder="Jane Doe"
-                  className="mt-2 w-full rounded-lg border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-accent-dark focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-accent"
+                  className="field"
                 />
               </div>
-
               <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
-                >
+                <label htmlFor="contact-email" className="text-sm text-muted">
                   Email
                 </label>
                 <input
@@ -194,62 +177,54 @@ export function Contact() {
                   required
                   autoComplete="email"
                   placeholder="jane@company.com"
-                  className="mt-2 w-full rounded-lg border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-accent-dark focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-accent"
+                  className="field"
                 />
               </div>
             </div>
 
             <div className="mt-5">
-              <label
-                htmlFor="contact-message"
-                className="block text-xs font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
-              >
+              <label htmlFor="contact-message" className="text-sm text-muted">
                 Message
               </label>
               <textarea
                 id="contact-message"
                 name="message"
-                rows={5}
+                rows={7}
                 required
                 placeholder="Tell me about what you are working on..."
-                className="mt-2 w-full resize-y rounded-lg border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-accent-dark focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-accent"
+                className="field resize-y"
               />
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-dark px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-dark/90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-accent dark:text-zinc-950 dark:hover:bg-accent-light"
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="btn-primary mt-6 w-full"
+            >
+              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              {status === "submitting" ? "Sending..." : "Send message"}
+            </button>
+
+            {status === "success" && (
+              <p
+                role="status"
+                className="mt-4 flex items-center gap-2 text-sm text-accent"
               >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                {status === "submitting" ? "Sending..." : "Send Message"}
-              </button>
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {contactContent.formspreeId
+                  ? "Message sent. Thanks for reaching out!"
+                  : "Opened your email client with a draft."}
+              </p>
+            )}
 
-              {status === "success" && (
-                <p
-                  role="status"
-                  className="inline-flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400"
-                >
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  {contactContent.formspreeId
-                    ? "Message sent. Thanks for reaching out!"
-                    : "Opened your email client with a draft."}
-                </p>
-              )}
-
-              {status === "error" && (
-                <p
-                  role="alert"
-                  className="text-sm text-red-600 dark:text-red-400"
-                >
-                  {errorMessage}
-                </p>
-              )}
-            </div>
+            {status === "error" && (
+              <p role="alert" className="mt-4 text-sm text-red-700 dark:text-red-400">
+                {errorMessage}
+              </p>
+            )}
           </form>
-        </div>
-      </div>
+        </Reveal>
+      </Frame>
     </section>
   );
 }
