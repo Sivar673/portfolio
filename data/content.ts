@@ -238,8 +238,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Tauri", "TypeScript", "SQLite", "Cryptography"],
     links: {
-      github: "https://github.com/Sivar673",
-      note: "Repository currently being prepared for public release.",
+      github: "https://github.com/Sivar673/Jarvis",
     },
   },
   {
@@ -322,7 +321,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Python", "FastAPI", "SQLite"],
     links: {
       demo: "https://titan-metrics.vercel.app/",
-      github: "https://github.com/Sivar673",
+      github: "https://github.com/Sivar673/TitanMetrics",
     },
   },
   {
@@ -445,7 +444,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "Node.js", "PostgreSQL", "Docker", "REST API"],
     links: {
-      github: "https://github.com/Sivar673",
+      github: "https://github.com/Sivar673/Travel-journal-api",
     },
   },
 ];
