@@ -39,7 +39,7 @@ export interface Project {
   title: string;
   oneLiner: string;
   date: string;
-  status?: "In Progress" | "Live" | "Internal";
+  status?: "In Progress" | "Complete" | "Live" | "Internal";
   tags: ProjectTag[];
   highlight: string;
   problem: string;
@@ -245,43 +245,45 @@ export const projects: Project[] = [
     slug: "omniguard",
     domain: "Computer Vision",
     metrics: [
-      { value: "4", label: "concurrent RTSP streams" },
-      { value: "~20 FPS", label: "detector throughput" },
-      { value: "+12%", label: "rare-hazard recall" },
+      { value: "534 FPS", label: "peak detector throughput" },
+      { value: "21.6 ms", label: "p95 detection latency" },
+      { value: "36", label: "automated tests" },
     ],
     architecture: [
       { label: "Camera feeds", detail: "Concurrent RTSP streams", nodes: 4 },
-      { label: "YOLOv8 detector", detail: "CUDA-accelerated first pass" },
-      { label: "NVIDIA VILA", detail: "Verifies flagged clips only" },
+      { label: "YOLOv8 detector", detail: "TensorRT-accelerated first pass" },
+      { label: "Vision-language check", detail: "Verifies flagged clips only" },
       { label: "Nemotron", detail: "Correlates across frames" },
       { label: "Incident briefing", detail: "Timestamped summary" },
     ],
     title: "OmniGuard",
     oneLiner:
-      "Two-stage warehouse video-safety vision agent combining CUDA-accelerated YOLOv8 with VILA and Nemotron reasoning.",
+      "Two-stage warehouse video-safety agent combining TensorRT-accelerated YOLOv8 with NVIDIA vision-language and Nemotron reasoning models.",
     date: "Dec 2026",
-    status: "In Progress",
+    status: "Complete",
     tags: ["AI/Agents", "Robotics"],
-    highlight: "4 RTSP streams @ ~20 FPS • +12% rare-hazard recall",
+    highlight: "534 FPS peak detection on an L40S • Event-driven VLM checks",
     problem:
       "Running heavyweight vision-language models directly on every frame of multi-camera industrial video streams is cost-prohibitive and too slow, while standard object detectors miss rare occlusion and low-light warehouse safety hazards.",
     built: [
-      "Built a two-stage monitoring pipeline on a cloud NVIDIA L40S GPU using NVIDIA Metropolis and CUDA-accelerated YOLOv8 to scan 4 concurrent RTSP camera feeds at ~20 FPS.",
-      "Routed only flagged event clips to NVIDIA VILA (via NIM) for fine-grained vision-language verification of PPE compliance and aisle hazards.",
-      "Generated synthetic occlusion and low-light warehouse scenes in NVIDIA Omniverse to fine-tune the detector, and connected a Nemotron reasoning loop to correlate multi-frame detections into timestamped incident briefings.",
+      "Built a two-stage monitoring pipeline for 4 concurrent RTSP camera feeds, using batched YOLOv8, object tracking, and rules for missing PPE, blocked aisles, and people near forklifts.",
+      "Routed only flagged event clips to an NVIDIA vision-language model through NIM for verification, then connected a Nemotron tool-calling loop that turns the evidence into timestamped incident briefings.",
+      "Fine-tuned YOLOv8s on a public PPE dataset with low-light and occlusion augmentation, and exported it to TensorRT FP16 on a cloud NVIDIA L40S.",
     ],
     impact: [
-      "Improved rare-hazard detection recall by 12% over the baseline YOLOv8 detector through Omniverse synthetic data augmentation.",
-      "Maintained ~20 FPS across 4 concurrent RTSP streams while keeping VLM inference strictly event-driven.",
+      "Measured 534 FPS in total across 4 looped video files on an L40S, with 21.6 ms p95 latency and no dropped frames (detection stage only, at maximum throughput).",
+      "Keeps vision-language inference event-driven, so the expensive model never runs on every frame.",
+      "Covered by 36 automated tests that run in CI without a GPU or API key.",
     ],
     stack: [
       "Python",
       "YOLOv8",
-      "NVIDIA VILA",
+      "TensorRT",
       "Nemotron",
-      "NVIDIA Metropolis",
-      "Omniverse",
+      "NVIDIA NIM",
       "CUDA",
+      "PyTorch",
+      "Docker",
     ],
     links: {
       github: "https://github.com/Sivar673/Omniguard",
@@ -398,7 +400,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "FastAPI", "WebSockets", "Snowflake", "Pandas", "LightGBM"],
     links: {
-      github: "https://github.com/Sivar673",
+      github: "https://github.com/Sivar673/rad",
     },
   },
 ];
