@@ -8,6 +8,7 @@ import { FileDown, Menu, X } from "lucide-react";
 import { navLinks, siteConfig } from "@/data/content";
 import { EASE } from "@/lib/motion";
 import { ThemeToggle } from "./ThemeToggle";
+import { ScrollProgress } from "./ui/ScrollProgress";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -117,6 +118,7 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+      <ScrollProgress />
 
       <AnimatePresence>
         {mobileOpen && (

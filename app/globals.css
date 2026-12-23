@@ -11,8 +11,10 @@
     --fg: 10 13 18;
     --muted: 70 79 93;
     --subtle: 94 103 117;
-    --accent: 24 103 156;
+    --accent: 3 118 150;
     --on-accent: 255 255 255;
+    --amber: 176 104 0;
+    --crimson: 200 30 50;
     --line: rgb(10 13 18 / 0.12);
     --line-strong: rgb(10 13 18 / 0.26);
     --dot: rgb(10 13 18 / 0.16);
@@ -20,17 +22,19 @@
 
   .dark {
     color-scheme: dark;
-    --canvas: 5 6 8;
-    --panel: 14 17 23;
-    --well: 19 23 34;
-    --fg: 244 246 248;
-    --muted: 161 169 181;
-    --subtle: 128 137 150;
-    --accent: 112 190 240;
-    --on-accent: 5 12 20;
-    --line: rgb(255 255 255 / 0.08);
-    --line-strong: rgb(255 255 255 / 0.2);
-    --dot: rgb(255 255 255 / 0.13);
+    --canvas: 3 7 13;
+    --panel: 6 13 23;
+    --well: 10 22 38;
+    --fg: 230 244 255;
+    --muted: 150 180 202;
+    --subtle: 112 142 165;
+    --accent: 56 224 255;
+    --on-accent: 2 10 18;
+    --amber: 255 176 32;
+    --crimson: 255 59 78;
+    --line: rgb(56 224 255 / 0.1);
+    --line-strong: rgb(56 224 255 / 0.26);
+    --dot: rgb(56 224 255 / 0.16);
   }
 
   html {
@@ -64,7 +68,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-accent text-on-accent hover:bg-accent/90;
+    @apply btn chamfer bg-accent text-on-accent hover:bg-accent/90;
     box-shadow: 0 0 28px -8px rgb(var(--accent) / 0.65);
   }
 
@@ -78,6 +82,52 @@
 
   .field {
     @apply mt-2 w-full rounded border border-line-strong bg-canvas px-3.5 py-2.5 text-base text-fg transition-colors placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent sm:text-sm;
+  }
+
+  /* A corner cut, not a curve, as in the Jarvis HUD. */
+  .chamfer {
+    clip-path: polygon(
+      10px 0,
+      100% 0,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      0 100%,
+      0 10px
+    );
+  }
+
+  /* Targeting brackets on the two corners a chamfer leaves intact. */
+  .reticle::before,
+  .reticle::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    border-color: rgb(var(--accent) / 0.85);
+  }
+
+  .reticle::before {
+    top: -1px;
+    right: -1px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+
+  .reticle::after {
+    bottom: -1px;
+    left: -1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .hud-grid {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000, transparent);
   }
 
   .dot-matrix {

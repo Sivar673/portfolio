@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProjectBody, ProjectLinks } from "@/components/ProjectBody";
+import { BrokerPlayground } from "@/components/BrokerPlayground";
 import { StatusTag } from "@/components/ui/Primitives";
 import { Frame } from "@/components/ui/Section";
 import { projects, siteConfig } from "@/data/content";
@@ -95,6 +96,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <ProjectBody project={project} headingLevel="h2" />
             </article>
           </div>
+
+          {project.slug === "jarvis" && (
+            <section aria-labelledby="playground-heading" className="mt-20 border-t border-line pt-12">
+              <p className="label text-subtle">
+                <span className="text-accent">LIVE</span> {"//"} Permission broker
+              </p>
+              <h2 id="playground-heading" className="mb-10 mt-4 text-3xl tracking-tight">
+                Try to talk Jarvis into something.
+              </h2>
+              <BrokerPlayground />
+            </section>
+          )}
 
           <nav
             aria-label="Project pagination"

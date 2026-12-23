@@ -1,4 +1,5 @@
 import { aboutContent, experience, siteConfig } from "@/data/content";
+import { OffTheClock } from "./OffTheClock";
 import { Chip, EmphasizeMetrics } from "./ui/Primitives";
 import { Reveal } from "./ui/Reveal";
 import { Section } from "./ui/Section";
@@ -9,7 +10,7 @@ export function About() {
   return (
     <Section
       id="about"
-      index="02"
+      index="03"
       label="Experience"
       title={aboutContent.heading}
     >
@@ -31,6 +32,8 @@ export function About() {
           </p>
         </div>
       </Reveal>
+
+      <OffTheClock />
 
       <ol className="mt-20">
         {experience.map((item) => (

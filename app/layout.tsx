@@ -1,13 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Chakra_Petch, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
+import { Terminal } from "@/components/Terminal";
 import { siteConfig } from "@/data/content";
 import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
+  display: "swap",
+});
+
+const chakra = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-hud",
   display: "swap",
 });
 
@@ -65,7 +73,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050608" },
+    { media: "(prefers-color-scheme: dark)", color: "#03070d" },
     { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
   ],
 };
@@ -94,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${geist.variable} ${geistMono.variable}`}
+      className={`dark ${geist.variable} ${geistMono.variable} ${chakra.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -110,7 +118,10 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <Terminal />
+        </Providers>
         <Analytics />
       </body>
     </html>

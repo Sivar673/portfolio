@@ -22,12 +22,15 @@ const config: Config = {
         subtle: token("subtle"),
         accent: token("accent"),
         "on-accent": token("on-accent"),
+        amber: token("amber"),
+        crimson: token("crimson"),
         line: "var(--line)",
         "line-strong": "var(--line-strong)",
       },
       fontFamily: {
         sans: ["var(--font-geist)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        hud: ["var(--font-hud)", "var(--font-geist)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         frame: "76rem",
@@ -39,6 +42,10 @@ const config: Config = {
         rise: {
           from: { opacity: "0", transform: "translateY(14px)" },
           to: { opacity: "1", transform: "none" },
+        },
+        blink: {
+          "0%, 49%": { opacity: "1" },
+          "50%, 100%": { opacity: "0" },
         },
       },
       animation: {

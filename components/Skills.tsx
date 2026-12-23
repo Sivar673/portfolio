@@ -21,7 +21,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function Skills() {
   return (
-    <Section id="skills" index="03" label="Stack" title="Technical stack">
+    <Section id="skills" index="04" label="Stack" title="Technical stack">
       <Reveal className="mt-12 border-b border-line">
         {skillCategories.map((group) => {
           const Icon = ICONS[group.category] ?? Boxes;

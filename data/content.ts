@@ -78,6 +78,17 @@ export const siteConfig = {
   resumePath: "/resume.pdf",
   location: "Chapel Hill, NC",
   availability: "Open to SWE, Applied AI & AI Security roles",
+  greeting: "Hi, I'm Rithish.",
+  intro: "I build AI agents, and the guardrails that keep them in check.",
+  introDetail:
+    "I study CS and Stats at UNC Chapel Hill and work as an Applied AI intern at SAS, where I attack our own AI agents to find what breaks. The rest of my time goes to Jarvis, my personal assistant, and to training.",
+  currently: [
+    "red-teaming AI agents at SAS",
+    "teaching Jarvis to ask before it acts",
+    "training for Men's Physique",
+    "studying CS + Stats at UNC",
+  ],
+  timeZone: "America/New_York",
   education: {
     school: "University of North Carolina at Chapel Hill",
     degree: "B.S. in Computer Science & Statistics",
@@ -207,38 +218,41 @@ export const projects: Project[] = [
     slug: "jarvis",
     domain: "Agent Safety",
     metrics: [
+      { value: "46", label: "tools behind one broker" },
+      { value: "900", label: "automated tests" },
       { value: "163 µs", label: "audit write, from 21 ms" },
-      { value: "473", label: "automated tests" },
-      { value: "66/69", label: "mutations killed" },
     ],
     architecture: [
-      { label: "Tool call", detail: "Requested by the local agent" },
+      { label: "You", detail: "Voice, desktop, phone, or watch", nodes: 4 },
+      { label: "Model router", detail: "Local or hosted, with failover" },
       { label: "Permission broker", detail: "Checks every call before it runs" },
-      { label: "Policy checks", detail: "Containment, trust, kill switch", nodes: 3 },
-      { label: "Human approval", detail: "Desktop overlay or voice", nodes: 2 },
+      { label: "Your approval", detail: "Only when the policy says to ask" },
       { label: "Audit log", detail: "Hash-chained and tamper-evident" },
     ],
     title: "Jarvis",
     oneLiner:
-      "Permission-brokered personal AI agent with desktop/voice approval gates and a high-throughput hash-chained audit log.",
+      "A personal AI assistant that runs on my own machine, answers to its name, and asks before it touches anything.",
     date: "Aug 2026 – Present",
     status: "In Progress",
     tags: ["AI/Agents", "Web"],
-    highlight: "21 ms → 163 µs audit log • 473 tests",
+    highlight: "46 tools behind one broker • Voice, phone and watch",
     problem:
-      "Autonomous local AI agents with filesystem and OS tool access pose severe safety risks when tool execution lacks strict trust boundaries, human-in-the-loop confirmation, and tamper-evident logging.",
+      "An assistant that can really use your computer can also delete your files, leak your keys, or be talked into things by a web page it reads. Most agent tools trust the model and hope for the best.",
     built: [
-      "Architected a central permission broker enforcing path containment, scoped trust boundaries, and an instant hardware/software kill switch before any tool call executes.",
-      "Built a native Tauri desktop approval overlay synchronized with a voice-confirmation gate so sensitive actions can be reviewed and approved hands-free or on screen.",
-      "Implemented a cryptographic hash-chained audit log with file-size-validated caching optimizations and a rigorous mutation-tested verification suite.",
+      "Built one permission broker that every tool call must pass: a kill switch, self-protection, credential deny rules, folder containment, per-tool tiers, and a trust boundary for content it has read.",
+      "Gave it real reach through 46 tools across files, apps, windows, the clipboard, the shell, scheduled tasks, external MCP servers, and early GUI control.",
+      "Added a voice loop with a wake word, follow-up conversations, and speech in and out, plus a web app, a phone client, and iPhone and Apple Watch apps.",
+      "Routes each request to a local Ollama model or to Claude, Gemini, Groq or OpenRouter, and falls back to the local model when a provider fails.",
     ],
     impact: [
-      "Reduced audit-log write latency from 21 ms down to 163 µs (>125x speedup) without weakening chain integrity.",
-      "Validated core security invariants with 473 automated tests and 66 of 69 mutations killed.",
+      "Three autonomy modes widen what runs without asking, but never cover the shell, and never let text it has read trigger an action.",
+      "Every action lands in a hash-chained audit log; a change to its caching cut write time from 21 ms to 163 µs on a 48 MB log.",
+      "About 900 automated tests, with mutation testing used to prove the important ones can fail.",
     ],
-    stack: ["Python", "Tauri", "TypeScript", "SQLite", "Cryptography"],
+    stack: ["Python", "Tauri", "Rust", "Swift", "JavaScript", "Ollama", "Whisper", "MCP"],
     links: {
-      github: "https://github.com/Sivar673/Jarvis",
+      github: "https://github.com/Sivar673/Jarvis/tree/phase-2",
+      note: "The newest work, including voice and the iPhone app, is on the phase-2 branch. Windows support and reliable GUI control are still in progress.",
     },
   },
   {
@@ -419,6 +433,45 @@ export const projects: Project[] = [
 
 /** Projects shown in the hero system module, in tab order. */
 export const heroSystems = ["sas-red-teaming-agent", "jarvis", "omniguard"];
+
+/** Personal cards in the About section. Add, remove or reorder freely. */
+export const offTheClock = [
+  {
+    code: "TRN-01",
+    title: "Men's Physique",
+    teaser: "I compete, so I build for it.",
+    detail:
+      "Titan Metrics started as the coaching app I wanted, and Iron Insight lets an AI assistant answer questions about my own workout logs.",
+  },
+  {
+    code: "SYS-02",
+    title: "Building Jarvis",
+    teaser: "My long-running side project.",
+    detail:
+      "A local assistant with a permission layer, a kill switch and a voice. Yes, it's named after the one you're thinking of.",
+  },
+  {
+    code: "SEC-03",
+    title: "Breaking AI for a living",
+    teaser: "15 vulnerabilities found so far.",
+    detail:
+      "At SAS I attack our own agents before anyone else can. The strangest find: instructions hidden in database metadata that made an agent leak its system prompt.",
+  },
+  {
+    code: "LOC-04",
+    title: "A summer in Frankfurt",
+    teaser: "Robots, and a live demo for 100+ people.",
+    detail:
+      "I built offline voice control for lab robots at AATEK, then walked industry visitors through it at Automatica 2025.",
+  },
+  {
+    code: "OPS-05",
+    title: "Started a club",
+    teaser: "Websites for local nonprofits.",
+    detail:
+      "I founded the Digital Empowerment Club in Cary, NC, and led students shipping nonprofit sites in under two weeks each.",
+  },
+];
 
 export const skillCategories: SkillCategory[] = [
   {
